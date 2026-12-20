@@ -393,6 +393,7 @@
             <option value="رێکخراوا شهیدان">رێکخراوا شهیدان</option>
             <option value="رێکخراوا سەرهەلدان">رێکخراوا سەرهەلدان</option>
             <option value="رێکخراوا زانست">رێکخراوا زانست</option>
+            <option value="بارەگای لژنە">بارەگای لژنە</option>
           </select>
         </div>
         <div class="form-group">
@@ -542,14 +543,15 @@
     orderBy
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  // کلیلێن پرۆژەیا خۆ ژ Firebase Console ل ڤێرێ بدانە
+  // کلیلێن فەرمی یێن پرۆژەیا hajarekan-site
   const firebaseConfig = {
-    apiKey: "AIzaSy...",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT.appspot.com",
-    messagingSenderId: "123456789",
-    appId: "1:123456789:web:abcdef"
+    apiKey: "AIzaSyB0LWuurnHEV_jZaMij_lJ3FaNyhvGabXU",
+    authDomain: "hajarekan-site.firebaseapp.com",
+    projectId: "hajarekan-site",
+    storageBucket: "hajarekan-site.firebasestorage.app",
+    messagingSenderId: "105440037763",
+    appId: "1:105440037763:web:9e1e5e578bdc59a2cec4b6",
+    measurementId: "G-CSK74PBH5M"
   };
 
   const app = initializeApp(firebaseConfig);
@@ -776,12 +778,10 @@
       return;
     }
 
-    // ئێکسەر فورم خالی ببیت و ئامادە بیت بو تومارکرنا کەسەکێ دی
     recordForm.reset();
     document.getElementById("familySize").value = "1";
     document.getElementById("fullName").focus();
 
-    // ئێکسەر بنڤیسیت «هاتە هنارتن» ل سەر فورمێ و دوگمێ
     clearTimeout(statusTimeout);
     publicStatus.className = "status-msg status-success";
     publicStatus.textContent = "هاتە هنارتن";
@@ -794,7 +794,6 @@
       }
     }, 2000);
 
-    // هنارتن بو Firebase د پشت پەردەی دا بێی راوەستاندنا فورمێ
     addDoc(collectionRef, {
       fullName,
       orgBoundary,
@@ -806,7 +805,7 @@
       createdAt: serverTimestamp()
     }).then((docRef) => {
       if (adminLoadedOnce && !allRecords.some((r) => r.id === docRef.id)) {
-        allRecords.unshift(buildSearchIndex({
+        allRecords.push(buildSearchIndex({
           id: docRef.id,
           fullName,
           orgBoundary,
@@ -1015,7 +1014,7 @@
 
   function startFirestoreListener() {
     adminLoadedOnce = true;
-    const q = query(collectionRef, orderBy("createdAt", "desc"));
+    const q = query(collectionRef, orderBy("createdAt", "asc"));
     onSnapshot(q, (snapshot) => {
       const list = [];
       snapshot.forEach((docSnap) => {
